@@ -163,6 +163,18 @@ async function validateSMTP (ipFamily = 4, expectedHashes) {
               })
             })
           })
+
+          clientTls.on('error', err => {
+            performance.mark('smtp_end')
+            console.warn(err)
+            resolve({
+              up: 0,
+              valid: 0,
+              expectedDigest: expectedHashes[0],
+              digest: '',
+              seconds: performance.measure('smtp', 'smtp_start', 'smtp_end').duration / 1000
+            })
+          })
         }
       })
 
